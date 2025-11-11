@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Home - Old Monk{% endblock %}
+{% block content %}
+    <section class="hero">
+        <div>
+            <h1>Sip. Savor. Delivered.</h1>
+            <p>Celebrate life—one bottle at a time, at great prices.</p>
+        </div>
+    </section>
+    <section class="products">
+        {% for product in products %}
+            <div class="product">
+                <img src="{{ product.image_url }}" alt="{{ product.name }}">
+                <h3>{{ product.name }}</h3>
+                <p>${{ "%.2f"|format(product.price) }}</p>
+                {% if current_user.is_authenticated %}
+                    <form method="POST" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                        <button type="submit">Add to Cart</button>
+                    </form>
+                {% else %}
+                    <a href="{{ url_for('login') }}"><button>Login to Add to Cart</button></a>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}

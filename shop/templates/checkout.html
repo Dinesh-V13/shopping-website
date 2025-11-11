@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Checkout - Old Monk{% endblock %}
+{% block content %}
+    <h1>Checkout</h1>
+    {% if cart_items %}
+        <ul>
+            {% for item in cart_items %}
+                <li>{{ item.product.name }} - ${{ "%.2f"|format(item.product.price) }} x {{ item.quantity }}</li>
+            {% endfor %}
+        </ul>
+        <p>Total: ${{ "%.2f"|format(total) }}</p>
+        <form method="POST">
+            <!-- Add payment fields here (e.g., card details) in production -->
+            <button type="submit">Place Order</button>
+        </form>
+    {% else %}
+        <p>No items to checkout.</p>
+    {% endif %}
+{% endblock %}
